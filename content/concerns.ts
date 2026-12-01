@@ -1,5 +1,5 @@
 /**
- * Skin concerns treated at Porcelain Skin Clinic.
+ * Skin concerns covered by the clinic.
  * Every treatment's `concerns` array and every case's `concern` must reference an ID from this file.
  */
 export const CONCERN_IDS = [

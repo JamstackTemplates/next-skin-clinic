@@ -13,7 +13,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Results',
   description:
-    'Anonymised case notes from Porcelain Skin Clinic showing measured progress over weeks across redness, adult acne, melasma, rolling scars and dehydration.',
+    'Illustrative case notes showing measured progress over weeks across redness, adult acne, melasma, rolling scars and dehydration.',
   alternates: { canonical: absoluteUrl('/results/') },
 };
 

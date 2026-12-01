@@ -16,6 +16,7 @@ import {
   validateTreatments,
 } from '../content/validation.ts';
 import { route } from '../lib/paths.ts';
+import { site } from '../lib/site.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business, concerns, treatments and case notes pass full validation', () => {
@@ -190,16 +191,13 @@ test('structured data emits MedicalClinic derived from business content and esca
   assert.equal(schema['@type'], 'MedicalClinic');
   assert.equal(schema.medicalSpecialty, 'Dermatologic');
   assert.equal(schema.priceRange, business.priceRange);
-  assert.equal(schema.name, business.name);
+  assert.equal(schema.name, site.name);
+  assert.equal(schema.description, site.description || business.introduction);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.address['@type'], 'PostalAddress');
-  assert.equal(schema.address.postalCode, business.address.postalCode);
-  assert.equal(schema.openingHoursSpecification.length, 5);
-  const thursday = schema.openingHoursSpecification.find((s) =>
-    s.dayOfWeek.endsWith('/Thursday'),
-  );
-  assert.equal(thursday?.opens, '09:30');
-  assert.equal(thursday?.closes, '20:00');
+  assert.equal(schema.telephone, business.phone || undefined);
+  assert.equal(schema.address?.addressLocality, business.address?.addressLocality);
+  assert.equal(schema.address?.postalCode, business.address?.postalCode || undefined);
+  assert.equal(schema.openingHoursSpecification?.length ?? 0, business.hours.filter(row => row.opens).length);
 
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(value);

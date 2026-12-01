@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { business } from '../content/business';
+import { business, telHref } from '../content/business';
 import { concerns } from '../content/concerns';
 import { caseById, featuredCaseId } from '../content/results';
 import {
@@ -20,6 +20,7 @@ import { SiteLink } from './site-link';
 /* ── 1. Hero (split asymmetric on desktop; cropped shelf above heading on 390px) ── */
 
 function HeroRoot({ children }: { children: ReactNode }) {
+  const { address, hours } = business;
   return (
     <section className="relative overflow-x-clip border-b border-primary-ink/45 bg-craquelure">
       <div className="wrap py-5 sm:py-10 lg:py-14">
@@ -31,16 +32,22 @@ function HeroRoot({ children }: { children: ReactNode }) {
 
           {/* Left columns 1–6: copy, actions and live open-now status */}
           <div className="relative z-20 lg:col-start-1 lg:col-end-7 lg:row-start-1 lg:pr-8">
-            <p className="specimen-label mb-3">MARYLEBONE, LONDON · CLINICIAN-LED</p>
+            <p className="specimen-label mb-3">{address && `${address.localityLine} · `}CLINICIAN-LED</p>
             {children}
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-4 font-mono text-[0.74rem] tracking-[0.04em] text-muted sm:mt-7">
-              <span className="inline-flex items-center gap-2 text-primary-ink">
-                <span className="inline-block h-2 w-2 rounded-full bg-celadon-ink" aria-hidden="true" />
-                <OpenBadge hours={business.hours} />
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{business.address.streetAddress}, W1U 2AP</span>
-            </div>
+            {(address || hours.length > 0) && (
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-4 font-mono text-[0.74rem] tracking-[0.04em] text-muted sm:mt-7">
+                {hours.length > 0 && (
+                  <span className="inline-flex items-center gap-2 text-primary-ink">
+                    <span className="inline-block h-2 w-2 rounded-full bg-celadon-ink" aria-hidden="true" />
+                    <OpenBadge hours={hours} />
+                  </span>
+                )}
+                {address && hours.length > 0 && <span aria-hidden="true">·</span>}
+                {address && (
+                  <span className="wrap-anywhere">{[address.streetAddress, address.postalCode].filter(Boolean).join(', ')}</span>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Right columns 6–12: full porcelain shelf layered so the tall jar overlaps the heading block edge */}
@@ -55,7 +62,7 @@ function HeroRoot({ children }: { children: ReactNode }) {
 
 function HeroHeading({ children }: { children: ReactNode }) {
   return (
-    <h1 className="max-w-[14ch] font-display text-[clamp(2.35rem,4.9vw,4.25rem)] leading-[1.04] text-ink">
+    <h1 className="max-w-[14ch] font-display text-[clamp(2.35rem,4.9vw,4.25rem)] leading-[1.04] text-ink wrap-anywhere">
       {children}
     </h1>
   );
@@ -403,6 +410,7 @@ export const FeaturedJars = Object.assign(FeaturedJarsRoot, {
 /* ── 6. Visit band (deep cobalt band: address, landmark, hours table & enquiry CTA) ── */
 
 function VisitBandRoot({ children }: { children: ReactNode }) {
+  const { address, hours, phone, landmark } = business;
   return (
     <section
       aria-labelledby="home-visit-heading"
@@ -411,21 +419,22 @@ function VisitBandRoot({ children }: { children: ReactNode }) {
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
           <p className="font-mono text-[0.72rem] tracking-[0.14em] text-cobalt-muted uppercase">
-            05 · VISIT THE CLINIC
+            {address ? 'Visit the clinic' : 'Clinic enquiries'}
           </p>
           {children}
-          <address className="mt-6 not-italic text-[1.02rem] leading-relaxed text-cobalt-ink">
-            {business.address.formatted}
-          </address>
-          <p className="mt-2 text-[0.92rem] text-cobalt-muted">{business.landmark}</p>
+          {address && (
+            <address className="mt-6 not-italic text-[1.02rem] leading-relaxed text-cobalt-ink wrap-anywhere">
+              {address.formatted}
+            </address>
+          )}
+          {landmark && address && <p className="mt-2 text-[0.92rem] text-cobalt-muted">{landmark}</p>}
 
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-y border-cobalt-rule py-4 font-mono text-[0.86rem]">
-            <a
-              href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-              className="text-cobalt-ink no-underline hover:underline"
-            >
-              {business.phone}
-            </a>
+            {phone && (
+              <a href={telHref(phone)} className="text-cobalt-ink no-underline hover:underline">
+                {phone}
+              </a>
+            )}
             <a
               href={`mailto:${business.email}`}
               className="wrap-anywhere text-cobalt-ink underline decoration-cobalt-muted/60 hover:decoration-cobalt-ink"
@@ -441,9 +450,11 @@ function VisitBandRoot({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <div className="border border-cobalt-rule bg-cobalt-band/50 p-6 sm:p-8 lg:col-span-6">
-          <HoursTable hours={business.hours} tone="cobalt" />
-        </div>
+        {hours.length > 0 && (
+          <div className="border border-cobalt-rule bg-cobalt-band/50 p-6 sm:p-8 lg:col-span-6">
+            <HoursTable hours={hours} tone="cobalt" />
+          </div>
+        )}
       </div>
     </section>
   );

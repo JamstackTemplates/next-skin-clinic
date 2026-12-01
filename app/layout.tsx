@@ -8,36 +8,35 @@ import { ThemeScript } from 'jamstacks/server';
 import { SiteFooter } from '../components/site-footer';
 import { SiteHeader } from '../components/site-header';
 import { business } from '../content/business';
-import { asset } from '../lib/paths';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
-const ogImage = asset('/og.png');
-const metaDescription = business.introduction || site.description;
+const ogImage = site.url ? `${site.url}/og.png` : undefined;
+const metaDescription = site.description || business.introduction;
 
 export const metadata: Metadata = {
-  title: { default: business.name, template: `%s — ${business.name}` },
+  title: { default: site.name, template: `%s — ${site.name}` },
   description: metaDescription,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
   openGraph: {
     type: 'website',
-    siteName: business.name,
-    title: business.name,
+    siteName: site.name,
+    title: site.name,
     description: metaDescription,
-    images: [
+    images: ogImage ? [
       {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: `${business.name} — Marylebone, London`,
+        alt: 'Illustrated porcelain shelf with skin-care vessels',
       },
-    ],
+    ] : undefined,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: business.name,
+    card: ogImage ? 'summary_large_image' : 'summary',
+    title: site.name,
     description: metaDescription,
-    images: [ogImage],
+    images: ogImage ? [ogImage] : undefined,
   },
 };
 
@@ -52,7 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <a className="skip-link" href="#main">
             Skip to content
           </a>
-          <SiteHeader />
+          <SiteHeader name={site.name} />
           <main id="main" tabIndex={-1}>
             {children}
           </main>

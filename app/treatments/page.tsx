@@ -10,7 +10,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Treatments',
   description:
-    'Dispensary treatment ledger and GBP prices for clinical skin consultations, peels, medical microneedling, LED, IPL and acne programmes in Marylebone.',
+    'Dispensary treatment ledger and GBP prices for clinical skin consultations, peels, medical microneedling, LED, IPL and acne programmes.',
   alternates: { canonical: absoluteUrl('/treatments/') },
 };
 

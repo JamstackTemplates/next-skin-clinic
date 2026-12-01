@@ -14,7 +14,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Consultation',
   description:
-    'How a 45-minute clinical skin consultation works at Porcelain Skin Clinic: five steps, £60 fee inclusions, our clinicians and common questions.',
+    'How a 45-minute clinical skin consultation works: five steps, £60 fee inclusions, our clinicians and common questions.',
   alternates: { canonical: absoluteUrl('/consultation/') },
 };
 
@@ -120,7 +120,7 @@ export default function ConsultationPage() {
           </FaqSection.Item>
 
           <FaqSection.Item question="Do you treat under-18s?">
-            No. Porcelain Skin Clinic sees adults aged 18 and over only.
+            We see adults aged 18 and over only.
           </FaqSection.Item>
 
           <FaqSection.Item question="What if I change my mind?">

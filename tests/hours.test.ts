@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
-const clinicAt = (isoUtc: string) => openingLabel(business.hours, 'Europe/London', new Date(isoUtc));
+const schedule = parseOpeningHours('Tu-We 09:30–19:00; Th 09:30–20:00; Fr 09:30–18:00; Sa 09:00–16:00');
+const clinicAt = (isoUtc: string) => openingLabel(schedule, 'Europe/London', new Date(isoUtc));
 
-test('Porcelain Skin Clinic weekday boundaries: 09:30 open, 19:00 Tue/Wed close, 20:00 Thu close', () => {
+test('Clinic weekday boundaries: 09:30 open, 19:00 Tue/Wed close, 20:00 Thu close', () => {
   // Winter (GMT = UTC+0): Tuesday 2026-11-17
   assert.equal(clinicAt('2026-11-17T09:29:00Z'), 'Closed · opens today at 09:30');
   assert.equal(clinicAt('2026-11-17T09:30:00Z'), 'Open now · until 19:00');
@@ -58,11 +58,12 @@ test('UK DST transitions in Europe/London (last Sunday of March and October) pre
 });
 
 test('missing or invalid zones stay neutral and bad intervals name the weekday to fix', () => {
-  assert.equal(openingLabel(business.hours, '', new Date('2026-11-17T11:00:00Z')), 'See opening hours');
-  assert.equal(openingLabel(business.hours, 'Mars/Base', new Date('2026-11-17T11:00:00Z')), 'See opening hours');
-  assert.doesNotThrow(() => validateHours(business.hours));
+  assert.equal(openingLabel(schedule, '', new Date('2026-11-17T11:00:00Z')), 'See opening hours');
+  assert.equal(openingLabel(schedule, 'Mars/Base', new Date('2026-11-17T11:00:00Z')), 'See opening hours');
+  assert.doesNotThrow(() => validateHours(schedule));
+  assert.equal(openingLabel(parseOpeningHours(''), 'Europe/London'), 'See opening hours');
 
-  const sample: OpeningHours[] = [...business.hours];
+  const sample: OpeningHours[] = [...schedule];
   for (const opens of ['24:00', '9:30', '20:00']) {
     assert.throws(
       () => validateHours(sample.map((x) => (x.day === 'Tuesday' ? { ...x, opens } : x))),

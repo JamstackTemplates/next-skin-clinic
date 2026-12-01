@@ -1,3 +1,4 @@
+import { site } from '../lib/site';
 import type { ReactNode } from 'react';
 import { business } from '../content/business';
 import { ClinicianRoundel } from './art/clinician-roundel';
@@ -8,7 +9,7 @@ import { RecordCard, UnderglazeBorder } from './art/underglaze-border';
 function ProcessRoot({ children }: { children: ReactNode }) {
   return (
     <section aria-labelledby="process-heading" className="wrap pt-14 pb-12 sm:pt-18">
-      <RecordCard kicker="PORCELAIN SKIN CLINIC · CONSULTATION RECORD FORM">
+      <RecordCard kicker={`${site.name} · Consultation record form`}>
         {children}
       </RecordCard>
     </section>

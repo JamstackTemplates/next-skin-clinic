@@ -7,14 +7,16 @@ import { TREATMENT_CATEGORIES, type Treatment } from './treatments.ts';
 const URL_SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function validateBusiness(item: Business): void {
-  for (const key of ['name', 'shortName', 'descriptor', 'tagline', 'introduction', 'email', 'phone', 'landmark', 'priceRange'] as const) {
+  for (const key of ['headline', 'introduction', 'email', 'priceRange'] as const) {
     if (!item[key].trim()) throw new Error(`business.${key}: required`);
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email)) {
     throw new Error('business.email: valid public email required');
   }
-  if (!item.address.streetAddress.trim() || !item.address.postalCode.trim() || !item.address.formatted.trim()) {
-    throw new Error('business.address: streetAddress, postalCode and formatted address are required');
+  if (item.address) {
+    for (const key of ['streetAddress', 'addressLocality', 'addressCountry'] as const) {
+      if (!item.address[key]?.trim()) throw new Error(`business.address.${key}: required`);
+    }
   }
   if (!item.enquiries.title.trim() || !item.enquiries.introduction.trim() || !item.enquiries.privacyNote.trim()) {
     throw new Error('business.enquiries: title, introduction and privacyNote are required');
@@ -25,7 +27,7 @@ export function validateBusiness(item: Business): void {
   for (const tip of item.enquiries.usefulToInclude) {
     if (!tip.trim()) throw new Error('business.enquiries.usefulToInclude: empty tip');
   }
-  validateHours(item.hours);
+  if (item.hours.length) validateHours(item.hours);
   if (item.clinicians.length < 1) throw new Error('business.clinicians: at least one clinician required');
   const seen = new Set<string>();
   for (const clinician of item.clinicians) {

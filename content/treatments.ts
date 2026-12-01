@@ -1,7 +1,7 @@
 import type { ConcernId } from './concerns.ts';
 
 /**
- * Treatments and prices ledger for Porcelain Skin Clinic.
+ * Treatments and prices ledger for the clinic.
  *
  * Frequent owner edits:
  * - Update `priceFrom` or `coursePrice` (whole GBP).

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from 'react';
 import { DarkModeToggle } from 'jamstacks';
-import { business } from '../content/business';
+import { ClinicWordmark } from './clinic-wordmark';
 import { SiteLink } from './site-link';
 
 const NAV_ITEMS = [
@@ -16,7 +16,7 @@ const NAV_ITEMS = [
  * Single semantic `<nav>` landmark for both narrow and wide viewports
  * (per modern-web-guidance responsive navigation pattern).
  */
-export function SiteHeader() {
+export function SiteHeader({ name }: { name: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
 
@@ -32,21 +32,16 @@ export function SiteHeader() {
   return (
     <header className="relative z-40 bg-porcelain cobalt-double-rule">
       <div className="wrap flex min-h-[4.5rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-        {/* Wordmark: "Porcelain" in Gilda Display + "SKIN CLINIC" in Geist Mono beneath */}
         <SiteLink
           href="/"
-          className="group inline-flex flex-col leading-none no-underline hover:no-underline"
+          aria-label={name}
+          className="group inline-flex min-w-0 max-w-full no-underline hover:no-underline"
         >
-          <span className="font-display text-[1.7rem] tracking-[-0.02em] text-ink transition-colors group-hover:text-primary-ink sm:text-[1.9rem]">
-            {business.shortName}
-          </span>
-          <span className="mt-0.5 font-mono text-[0.64rem] font-medium tracking-[0.22em] text-primary-ink uppercase">
-            {business.descriptor}
-          </span>
+          <ClinicWordmark name={name} />
         </SiteLink>
 
         {/* Right utility controls: Enquire CTA + DarkModeToggle + Mobile menu button */}
-        <div className="site-header-actions flex items-center gap-2.5 sm:gap-3 md:order-3">
+        <div className="site-header-actions flex shrink-0 items-center gap-2.5 sm:gap-3 md:order-3">
           <SiteLink
             href="/contact/"
             className="button hidden min-h-[2.35rem] px-4 py-1.5 text-[0.84rem] sm:inline-flex"

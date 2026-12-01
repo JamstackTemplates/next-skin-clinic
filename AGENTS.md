@@ -18,7 +18,7 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 ## Structure and content
 
 File ownership in this site:
-- `content/business.ts`: clinic name, email, phone, Marylebone address, landmark, weekly `OpeningHours`, clinicians and Contact guidance.
+- `content/business.ts` holds the bindable homepage headline and introduction, email, phone, address and opening schedule. It also holds clinicians and Contact guidance. Setup writes the clinic name, search description and time zone to `site.config.json`. Refresh reviewed hashes as described in `jamstacks/README.md`.
 - `content/concerns.ts`: the six skin concerns (`acne`, `redness`, `pigmentation`, `texture`, `dehydration`, `ageing`).
 - `content/treatments.ts`: dispensary ledger entries (prices, sessions, downtime, patch tests, availability and notes).
 - `content/results.ts`: anonymised case notes with Fitzpatrick skin types, clinician-graded 0–10 measures and consent flags.
@@ -31,9 +31,8 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
-jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
+fields, prices, availability and references with item-specific failures. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+jamstacks.siteId/cdnUrl and optional provisioningId. Keep other clinic details in `content/`. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
 ## Styling: Tailwind CSS v4

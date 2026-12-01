@@ -36,7 +36,7 @@ npm start -- --base /preview --port 3000
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Home: porcelain dispensary shelf hero, concerns kiln shelf, featured glaze gauge, first-visit record card, featured jars, Marylebone visit band and `MedicalClinic` JSON-LD |
+| `/` | Home: porcelain dispensary shelf hero, concerns kiln shelf, featured glaze gauge, first-visit record card, featured jars, clinic visit band and `MedicalClinic` JSON-LD |
 | `/treatments/` | Dispensary treatment ledger grouped by category with concern filter (`?concern=`), GBP pricing, patch-test tags and availability stamps |
 | `/results/` | Five anonymised case notes with interactive week-by-week glaze gauge scrubbers and clinical disclaimers |
 | `/consultation/` | Five-step consultation record form, £60 fee inclusions, clinicians (Dr Imogen Hale & Tomasz Wren), preparation checklist and native `<details>` FAQs |
@@ -50,7 +50,7 @@ npm start -- --base /preview --port 3000
 | `content/treatments.ts` | Treatments, categories, durations, downtime, GBP `priceFrom` / `coursePrice`, `patchTest` flag, `availability` (`available`, `waitlist`, `paused`) and `availabilityNote` |
 | `content/concerns.ts` | The six skin concern IDs, titles, descriptions and underglaze glyph keys |
 | `content/results.ts` | Anonymised case notes, Fitzpatrick types, weeks, sessions, 0–10 clinician measures, summaries and clinician notes |
-| `content/business.ts` | Clinic name, email, phone, Marylebone address, landmark, weekly `OpeningHours`, clinicians and Contact guidance copy |
+| `content/business.ts` | Homepage headline and introduction, clinic contact details, address, schedule, clinicians and Contact guidance |
 | `app/page.tsx` | Home page headings, introduction and first-visit prose |
 | `app/treatments/page.tsx` | Treatments page heading, pricing note and suitability side-panel copy |
 | `app/results/page.tsx` | Results page heading, recording-method copy, required disclaimer and limits note |
@@ -60,6 +60,11 @@ npm start -- --base /preview --port 3000
 | `app/tailwind.input.css` | Light ("glazed porcelain") and dark ("kiln at night") palette tokens, typography, craquelure texture, FAQ accordion and print rules |
 | `lib/structured-data.ts` | `MedicalClinic` JSON-LD derived from `content/business.ts` |
 | `app/sitemap.ts` | Static sitemap routes |
+
+Jamstacks setup binds the clinic name, search description and time zone in `site.config.json`
+and the homepage copy, contact details, address and schedule in `content/business.ts`. Clearing
+the phone, address or hours hides that detail. Changing the address clears the example directions.
+See [Website setup](jamstacks/README.md#website-setup) for contract maintenance.
 
 ### Common owner edit: updating a treatment’s availability and price
 
@@ -94,7 +99,7 @@ All fonts are self-hosted via npm packages with no third-party font CDN requests
 | `PAGES_BASE_URL` | Deployed Pages origin and path; takes precedence for canonical URLs |
 | `JAMSTACKS_ALLOW_LOCAL_CDN` | Localhost-only CDN testing opt-in; rejected in GitHub Actions |
 
-When `JAMSTACKS_SITE` is configured, `/contact/` renders one `<jamstacks-support-form>` host and one `{cdn}/sites/{siteId}/embed.js` bootstrap while keeping `hello@porcelainskinclinic.co.uk` visible. Without an ID, no embed script loads and the direct email fallback is shown. Contact navigation always uses full-document loads via `SiteLink`.
+When `JAMSTACKS_SITE` is configured, `/contact/` renders one `<jamstacks-support-form>` host and one `{cdn}/sites/{siteId}/embed.js` bootstrap while keeping the configured clinic email visible. Without an ID, no embed script loads and the direct email fallback is shown. Contact navigation always uses full-document loads via `SiteLink`.
 
 ## Publishing assets
 

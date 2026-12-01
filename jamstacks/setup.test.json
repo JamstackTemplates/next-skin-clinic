@@ -1,0 +1,28 @@
+{
+  "domain": "elanvaleskin.example",
+  "values": {
+    "name": "Élan & Vale Skin Clinic",
+    "timeZone": "America/Toronto",
+    "description": "Skin consultations in Toronto for people who want to understand their options. Learn how a first visit works and send an enquiry.",
+    "headline": "Understand your skin. Make informed choices.",
+    "introduction": "Talk through your skin concerns with a clinician. We’ll explain your options and give you time to decide what feels right.",
+    "email": "reception@elanvaleskin.example",
+    "phone": "(416) 555-0138",
+    "address": {
+      "streetAddress": "Suite 3, 172 King St West",
+      "addressLocality": "Toronto",
+      "addressRegion": "Ontario",
+      "postalCode": "M5H 1J9",
+      "addressCountry": "CA"
+    },
+    "hours": {
+      "monday": "10:00–17:00",
+      "tuesday": "08:00–16:00",
+      "wednesday": "08:00–16:00",
+      "thursday": "12:00–19:00",
+      "friday": "08:30–14:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

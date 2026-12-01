@@ -4,7 +4,7 @@ import { CopyEmail } from '../../components/copy-email';
 import { GoogleMap } from '../../components/google-map';
 import { HoursTable } from '../../components/hours-table';
 import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
-import { business } from '../../content/business';
+import { business, mapAddress, telHref } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
 
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const { address, hours, phone, landmark } = business;
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
 
   return (
@@ -23,7 +24,7 @@ export default function ContactPage() {
         {/* Left column: page head, intro, useful-to-include record card, no-photos note, form or fallback */}
         <div className="lg:col-span-7">
           <header className="border-b border-primary-ink/55 pb-8">
-            <p className="specimen-label">ENQUIRIES · MARYLEBONE</p>
+            <p className="specimen-label">Enquiries{address && ` · ${address.addressLocality}`}</p>
             <h1 className="mt-3 font-display text-[clamp(2.35rem,5.2vw,3.9rem)] leading-[1.06] text-ink">
               {business.enquiries.title}
             </h1>
@@ -79,7 +80,7 @@ export default function ContactPage() {
 
         {/* Right column: tall bisque panel with email + copy control, phone, address, landmark, hours, map */}
         <aside
-          aria-label="Clinic contact details, hours and map"
+          aria-label="Clinic contact details"
           className="border border-primary-ink/60 bg-bisque p-6 sm:p-8 lg:col-span-5"
         >
           <p className="specimen-label border-b border-rule pb-2.5">CLINIC DESK</p>
@@ -97,43 +98,51 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="border-t border-rule pt-5">
-              <h2 className="font-display text-[1.35rem] text-ink">Telephone</h2>
-              <p className="mt-1 font-mono text-[0.98rem] text-ink">
-                <a
-                  className="text-link"
-                  href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-                >
-                  {business.phone}
-                </a>
-              </p>
-            </div>
-
-            <div className="border-t border-rule pt-5">
-              <h2 className="font-display text-[1.35rem] text-ink">Address</h2>
-              <address className="mt-1.5 not-italic text-[0.95rem] leading-relaxed text-ink">
-                {business.address.formatted}
-              </address>
-              <p className="mt-1.5 text-[0.88rem] text-muted">{business.landmark}</p>
-            </div>
-
-            <div className="border-t border-rule pt-5">
-              <h2 className="mb-3 font-display text-[1.35rem] text-ink">Opening hours</h2>
-              <HoursTable hours={business.hours} tone="light" />
-            </div>
-
-            <div className="pt-2">
-              {/* Cobalt double rule above the map */}
-              <div className="mb-4">
-                <div className="h-px bg-primary-ink/75" />
-                <div className="mt-[3px] h-px bg-primary-ink/35" />
+            {phone && (
+              <div className="border-t border-rule pt-5">
+                <h2 className="font-display text-[1.35rem] text-ink">Telephone</h2>
+                <p className="mt-1 font-mono text-[0.98rem] text-ink">
+                  <a
+                    className="text-link"
+                    href={telHref(phone)}
+                  >
+                    {phone}
+                  </a>
+                </p>
               </div>
-              <GoogleMap
-                address={business.address.formatted}
-                title="Map showing Porcelain Skin Clinic, Bentinck Mews"
-                className="overflow-hidden border border-rule"
-              />
-            </div>
+            )}
+
+            {address && (
+              <div className="border-t border-rule pt-5">
+                <h2 className="font-display text-[1.35rem] text-ink">Address</h2>
+                <address className="mt-1.5 not-italic text-[0.95rem] leading-relaxed text-ink wrap-anywhere">
+                  {address.formatted}
+                </address>
+                {landmark && <p className="mt-1.5 text-[0.88rem] text-muted">{landmark}</p>}
+              </div>
+            )}
+
+            {hours.length > 0 && (
+              <div className="border-t border-rule pt-5">
+                <h2 className="mb-3 font-display text-[1.35rem] text-ink">Opening hours</h2>
+                <HoursTable hours={hours} tone="light" />
+              </div>
+            )}
+
+            {address && (
+              <div className="pt-2">
+                {/* Cobalt double rule above the map */}
+                <div className="mb-4">
+                  <div className="h-px bg-primary-ink/75" />
+                  <div className="mt-[3px] h-px bg-primary-ink/35" />
+                </div>
+                <GoogleMap
+                  address={mapAddress}
+                  title={`Map showing ${site.name}`}
+                  className="overflow-hidden border border-rule"
+                />
+              </div>
+            )}
           </div>
         </aside>
       </div>

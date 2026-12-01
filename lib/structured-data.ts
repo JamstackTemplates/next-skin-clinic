@@ -1,12 +1,15 @@
-import { business } from '../content/business.ts';
+import { business, mapAddress } from '../content/business.ts';
+import { mapSearchUrl } from './maps.ts';
+import { site } from './site.ts';
 import { absoluteUrl } from './paths.ts';
 
 /**
- * MedicalClinic JSON-LD derived strictly from `content/business.ts`.
+ * MedicalClinic JSON-LD derived from public site configuration and clinic details.
  * Uses PostalAddress, openingHoursSpecification, medicalSpecialty and priceRange.
  */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
+  const { address } = business;
   const openingHoursSpecification = business.hours
     .filter((entry) => entry.opens && entry.closes)
     .map((entry) => ({
@@ -19,22 +22,25 @@ export function businessStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
-    name: business.name,
-    description: business.introduction,
+    name: site.name,
+    description: site.description || business.introduction,
     medicalSpecialty: 'Dermatologic',
     priceRange: business.priceRange,
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.streetAddress,
-      addressLocality: business.address.addressLocality,
-      addressRegion: business.address.addressRegion,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.addressCountry,
-    },
-    openingHoursSpecification,
+    ...(address ? {
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: address.streetAddress,
+        addressLocality: address.addressLocality,
+        ...(address.addressRegion ? { addressRegion: address.addressRegion } : {}),
+        ...(address.postalCode ? { postalCode: address.postalCode } : {}),
+        addressCountry: address.addressCountry,
+      },
+      hasMap: mapSearchUrl(mapAddress),
+    } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
   };
 }
 

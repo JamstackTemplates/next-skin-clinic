@@ -1,6 +1,6 @@
 /**
  * Hero scene: the Porcelain dispensary shelf.
- * Tall lidded apothecary jar ("PSC" cartouche, crackled base easing to smooth shoulder),
+ * Tall lidded apothecary jar (skin-care label, crackled base easing to smooth shoulder),
  * dropper bottle, ribbed porcelain vase with single eucalyptus stem, and shallow celadon dish
  * cradling a kiln test tile, backed by a soft window-light parallelogram.
  *
@@ -19,7 +19,7 @@ export function PorcelainShelfArt({
       viewBox={cropped ? '56 64 338 358' : '0 0 640 490'}
       className={`block h-auto w-full ${className}`}
       role="img"
-      aria-label="Illustrated porcelain dispensary shelf with a lidded apothecary jar labelled PSC, a dropper bottle, a ribbed vase holding a eucalyptus stem, and a celadon dish holding a glaze test tile"
+      aria-label="Illustrated porcelain dispensary shelf with a lidded apothecary jar with a skin-care label, a dropper bottle, a ribbed vase holding a eucalyptus stem, and a celadon dish holding a glaze test tile"
     >
       {/* Window-light parallelogram cast across the studio wall */}
       <polygon
@@ -66,7 +66,7 @@ export function PorcelainShelfArt({
         strokeWidth="1.2"
       />
 
-      {/* ── 1. Tall lidded apothecary jar ("PSC") — crackled base to smooth shoulder ── */}
+      {/* ── 1. Tall lidded apothecary jar — crackled base to smooth shoulder ── */}
       <g>
         {/* Soft cast shadow on shelf */}
         <ellipse cx="164" cy="386" rx="74" ry="5" fill="var(--crackle)" opacity="0.55" />
@@ -160,7 +160,7 @@ export function PorcelainShelfArt({
           opacity="0.92"
         />
 
-        {/* Cobalt underglaze cartouche label reading "PSC" */}
+        {/* Cobalt underglaze cartouche label */}
         <g>
           <rect
             x="121"
@@ -196,7 +196,7 @@ export function PorcelainShelfArt({
             fontSize="20"
             letterSpacing="3"
           >
-            PSC
+            SKIN
           </text>
           <line x1="138" y1="259" x2="190" y2="259" stroke="var(--primary-ink)" strokeWidth="0.7" opacity="0.65" />
           <text
@@ -205,10 +205,10 @@ export function PorcelainShelfArt({
             textAnchor="middle"
             fill="var(--muted)"
             fontFamily="var(--font-mono)"
-            fontSize="6.4"
-            letterSpacing="1.4"
+            fontSize="5.6"
+            letterSpacing="0.8"
           >
-            NO. 01 · W1U
+            CLINIC COLLECTION
           </text>
         </g>
       </g>

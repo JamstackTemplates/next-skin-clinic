@@ -1,4 +1,31 @@
-import type { OpeningHours } from '../lib/hours.ts';
+import { parseOpeningHours, type OpeningHours } from '../lib/hours.ts';
+
+// Jamstacks setup rewrites these literals. Name, search description and time zone come from site.config.json.
+export const headline: string = "Calm, clinical care for skin that needs a plan.";
+export const introduction = "Every course begins with a consultation with a clinician, and a written plan you can take home and think over.";
+export const publicEmail = "hello@porcelainskinclinic.co.uk";
+export const publicPhone: string = "020 7946 0532";
+export const postalAddress = "First floor, 9 Bentinck Mews\nMarylebone\nLondon\nW1U 2AP\nGB";
+export const openingSchedule = "Tu-We 09:30–19:00; Th 09:30–20:00; Fr 09:30–18:00; Sa 09:00–16:00";
+
+const landmark: string = "Two minutes' walk from Wigmore Hall; nearest Tube Bond Street.";
+const [streetAddress, addressLocality, addressRegion, postalCode, addressCountry] = postalAddress.split('\n');
+const localityLine = [addressLocality, addressRegion].filter(Boolean).join(', ');
+const address = streetAddress ? {
+  streetAddress,
+  addressLocality,
+  addressRegion,
+  postalCode,
+  addressCountry,
+  localityLine,
+  formatted: [streetAddress, [localityLine, postalCode].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+} : null;
+
+export const mapAddress = address ? [address.formatted, address.addressCountry].filter(Boolean).join(', ') : '';
+
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`;
+}
 
 export interface Clinician {
   /** Stable URL-safe identifier. */
@@ -7,7 +34,7 @@ export interface Clinician {
   monogram: string;
   /** Full name and title. */
   name: string;
-  /** Clinical role at Porcelain Skin Clinic. */
+  /** Clinical role at the clinic. */
   role: string;
   /** Clinical focus and training summary. */
   focus: string;
@@ -19,32 +46,25 @@ export interface PostalAddress {
   addressRegion: string;
   postalCode: string;
   addressCountry: string;
-  /** Single-line formatted address for display and maps. */
+  localityLine: string;
+  /** Single-line formatted address for display. */
   formatted: string;
 }
 
 export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
-  name: string;
-  /** Short wordmark lead line. */
-  shortName: string;
-  /** Wordmark descriptor beneath the lead line. */
-  descriptor: string;
-  /** Short headline for the home page and metadata fallback. */
-  tagline: string;
-  /** Plain-text meta description and fallback introduction. */
+  headline: string;
   introduction: string;
   /** Public contact email, never a private notification destination. */
   email: string;
   /** Public telephone number (fictitious Ofcom drama range). */
   phone: string;
   /** Clinic postal address (fictitious). */
-  address: PostalAddress;
+  address: PostalAddress | null;
   /** Plain-language walking directions and nearest Tube. */
   landmark: string;
   /** Price band for structured data. */
   priceRange: string;
-  /** Seven same-day weekly opening-hours records in Europe/London. */
+  /** Same-day weekly opening hours, or an empty schedule. */
   hours: readonly OpeningHours[];
   /** Clinic practitioners. */
   clinicians: readonly Clinician[];
@@ -62,33 +82,14 @@ export interface Business {
 }
 
 export const business: Business = {
-  name: 'Porcelain Skin Clinic',
-  shortName: 'Porcelain',
-  descriptor: 'Skin Clinic',
-  tagline: 'Calm, clinical care for skin that needs a plan.',
-  introduction:
-    'Clinician-led skin clinic in Marylebone, London. Consultations, peels, microneedling and light treatments for acne, redness, pigmentation and texture, each planned in writing first.',
-  email: 'hello@porcelainskinclinic.co.uk',
-  phone: '020 7946 0532',
-  address: {
-    streetAddress: 'First floor, 9 Bentinck Mews',
-    addressLocality: 'Marylebone',
-    addressRegion: 'London',
-    postalCode: 'W1U 2AP',
-    addressCountry: 'GB',
-    formatted: 'First floor, 9 Bentinck Mews, Marylebone, London W1U 2AP',
-  },
-  landmark: "Two minutes' walk from Wigmore Hall; nearest Tube Bond Street.",
+  headline,
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
+  address,
+  landmark,
   priceRange: '££',
-  hours: [
-    { day: 'Monday' },
-    { day: 'Tuesday', opens: '09:30', closes: '19:00' },
-    { day: 'Wednesday', opens: '09:30', closes: '19:00' },
-    { day: 'Thursday', opens: '09:30', closes: '20:00' },
-    { day: 'Friday', opens: '09:30', closes: '18:00' },
-    { day: 'Saturday', opens: '09:00', closes: '16:00' },
-    { day: 'Sunday' },
-  ],
+  hours: parseOpeningHours(openingSchedule),
   clinicians: [
     {
       id: 'imogen-hale',
@@ -110,7 +111,7 @@ export const business: Business = {
   enquiries: {
     title: 'Enquire about a consultation.',
     introduction:
-      "Send us a note and a clinician will reply within two working days to suggest a consultation time. Nothing is booked until we've confirmed it with you by email or phone.",
+      "Send us a note and a clinician will reply within two working days to suggest a consultation time. Nothing is booked until we've confirmed it with you.",
     usefulToInclude: [
       "your main skin concern and how long you've had it",
       'any treatments or prescription skincare you’ve used',

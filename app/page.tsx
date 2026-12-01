@@ -7,12 +7,11 @@ import {
   Hero,
   VisitBand,
 } from '../components/home-sections';
-import { business } from '../content/business';
+import { business, headline, introduction } from '../content/business';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
 export const metadata: Metadata = {
-  description: business.introduction,
   alternates: { canonical: absoluteUrl('/') },
 };
 
@@ -20,11 +19,8 @@ export default function HomePage() {
   return (
     <>
       <Hero>
-        <Hero.Heading>Calm, clinical care for skin that needs a plan.</Hero.Heading>
-        <Hero.Introduction>
-          Every course at Porcelain begins with a consultation with a clinician, and a written plan
-          you can take home and think over.
-        </Hero.Introduction>
+        <Hero.Heading>{headline}</Hero.Heading>
+        <Hero.Introduction>{introduction}</Hero.Introduction>
         <Hero.Actions>
           <Hero.PrimaryAction>Enquire about a consultation</Hero.PrimaryAction>
           <Hero.SecondaryAction>See treatments and prices</Hero.SecondaryAction>
@@ -78,7 +74,7 @@ export default function HomePage() {
       </FeaturedJars>
 
       <VisitBand>
-        <VisitBand.Heading>A quiet first-floor clinic off Bentinck Mews.</VisitBand.Heading>
+        <VisitBand.Heading>{business.address ? `Visit us in ${business.address.addressLocality}` : 'Talk to the clinic'}</VisitBand.Heading>
       </VisitBand>
 
       <script
